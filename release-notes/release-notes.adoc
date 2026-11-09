@@ -11,9 +11,9 @@ summary: Fournit des informations importantes sur cette version de SnapCenter Se
 
 
 [role="lead"]
-Découvrez les nouvelles fonctionnalités améliorées disponibles dans SnapCenter 6.2, 6.2.1 et 6.2.2.
+Découvrez les fonctionnalités nouvelles et améliorées disponibles dans SnapCenter 6.2, 6.2.1, 6.2.2 et 6.2.3.
 
-Pour obtenir la liste complète des nouvelles fonctionnalités et améliorations, veuillez consulter link:what's-new-in-snapcenter622.html["Nouveautés de la version SnapCenter 6.2.2"].
+Pour obtenir la liste complète des nouvelles fonctionnalités et améliorations, veuillez consulter link:what's-new-in-snapcenter623.html["Nouveautés de la version SnapCenter 6.2.3"]. Pour obtenir la liste complète des nouvelles fonctionnalités et améliorations, veuillez consulter link:what's-new-in-snapcenter622.html["Nouveautés de la version SnapCenter 6.2.2"].
 
 Pour obtenir la liste complète des nouvelles fonctionnalités et améliorations, veuillez consulter link:what's-new-in-snapcenter621.html["Nouveautés de la version SnapCenter 6.2.1"].
 

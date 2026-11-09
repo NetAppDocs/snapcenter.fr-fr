@@ -11,4 +11,6 @@ summary: La version 6.2.1 du logiciel SnapCenter n’apporte aucune nouvelle fon
 
 
 [role="lead"]
-La version 6.2.1 du logiciel SnapCenter n’intègre aucune nouvelle fonctionnalité ni amélioration. Elle comprend uniquement des correctifs de bogues connus et des mises à jour des versions qualifiées pour le serveur SnapCenter et les plug-ins. Consultez la link:https://library.netapp.com/ecm/ecm_download_file/ECMLP3359467["SnapCenter 6.2.1 Notes de version"^] pour plus de détails.
+La version 6.2.1 du logiciel SnapCenter n’intègre aucune nouvelle fonctionnalité ni amélioration.
+
+Elle comprend uniquement des correctifs de bogues connus et des mises à jour des versions qualifiées pour le serveur SnapCenter et les plug-ins. Consultez le link:https://library.netapp.com/ecm/ecm_download_file/ECMLP3359467["SnapCenter Notes de version"^] pour plus de détails.

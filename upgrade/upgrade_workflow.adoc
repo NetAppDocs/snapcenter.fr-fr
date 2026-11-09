@@ -19,8 +19,20 @@ image::../media/upgrade_workflow.gif[mise à niveau du workflow]
 
 
 
+[[recommended-upgrade-path]]
+== Chemin de mise à niveau recommandé
+
+NetApp recommande de passer à la dernière version prise en charge de SnapCenter, la 6.2.3, afin de garantir la compatibilité et des performances optimales avec SnapCenter.
+
+
+CAUTION: Pour passer à SnapCenter 6.2.3 depuis une version antérieure à 6.0 ou depuis 6.0, commencez par mettre à niveau vers 6.1P3, qui prend en charge .NET 8 et Java 11, puis mettez à niveau vers 6.2.3, qui prend en charge .NET 10 et Java 17. N'utilisez pas 6.2.2 ni aucune autre version intermédiaire dans le cadre de la procédure de mise à niveau, sauf si vous l'utilisez déjà.
+
+Consultez *Mise à niveau des hôtes vers SnapCenter 6.2.3* dans le link:https://library.netapp.com/ecm/ecm_download_file/ECMLP3359467["SnapCenter Notes de version"^] pour plus de détails sur la mise à niveau de vos hôtes.
+
+
+
 [[supported-upgrade-paths]]
-== Chemins de mise à niveau pris en charge
+=== Chemins de mise à niveau pris en charge
 
 Cette section indique les versions de SnapCenter à partir desquelles vous pouvez effectuer une mise à niveau et les versions de plug-in prises en charge.
 
@@ -56,7 +68,7 @@ NOTE: Si vous mettez à niveau SnapCenter Server vers la version 6.2, mettez ég
 
 
 
-.3+| 6,1  a| 
+.4+| 6,1  a| 
 6,2
  a| 
 * 6,1
@@ -77,7 +89,14 @@ NOTE: Si vous mettez à niveau SnapCenter Server vers la version 6.2, mettez ég
 
 
 
-.2+| 6,2 | 6.2.1  a| 
+| 6.2.3  a| 
+* 6.2.2
+* 6.2.3
+
+
+
+
+.3+| 6,2 | 6.2.1  a| 
 * 6,2
 
 
@@ -87,5 +106,14 @@ NOTE: Si vous mettez à niveau SnapCenter Server vers la version 6.2, mettez ég
 * 6,2
 
 
+
+
+| 6.2.3  a| 
+* 6.2.2
+* 6.2.3
+
+
 |===
+Consultez *Mise à niveau des hôtes vers SnapCenter 6.2.3* dans le link:https://library.netapp.com/ecm/ecm_download_file/ECMLP3359467["SnapCenter Notes de version"^] pour plus de détails sur la mise à niveau de vos hôtes vers SnapCenter 6.2.3.
+
 Pour savoir comment mettre à niveau le SnapCenter Plug-in for VMware vSphere, consultez https://docs.netapp.com/us-en/sc-plugin-vmware-vsphere/scpivs44_upgrade.html["Mettez à niveau le plug-in SnapCenter pour VMware vSphere"^] .

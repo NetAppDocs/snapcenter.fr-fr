@@ -4,7 +4,7 @@ sidebar: sidebar
 keywords: upgrade paths, supported, upgrade to SnapCenter 
 summary: Chemins de mise à niveau pris en charge pour SnapCenter. 
 ---
-= Chemins de mise à niveau pris en charge pour SnapCenter
+= Chemins de mise à niveau pour SnapCenter
 :allow-uri-read: 
 :icons: font
 :imagesdir: ../media/
@@ -15,6 +15,23 @@ Le chemin de mise à niveau indique les versions de SnapCenter à partir desquel
 
 
 NOTE: Si vous mettez à niveau SnapCenter Server vers la version 6.2, mettez également à niveau les plug-ins vers la version 6.2.
+
+
+
+[[recommended-upgrade-path]]
+== Chemin de mise à niveau recommandé
+
+NetApp recommande de passer à la dernière version prise en charge de SnapCenter, la 6.2.3, afin de garantir la compatibilité et des performances optimales avec SnapCenter.
+
+
+CAUTION: Pour passer à SnapCenter 6.2.3 depuis une version antérieure à 6.0 ou depuis 6.0, commencez par mettre à niveau vers 6.1P3, qui prend en charge .NET 8 et Java 11, puis mettez à niveau vers 6.2.3, qui prend en charge .NET 10 et Java 17. N'utilisez pas 6.2.2 ni aucune autre version intermédiaire dans le cadre de la procédure de mise à niveau, sauf si vous l'utilisez déjà.
+
+Consultez *Mise à niveau des hôtes vers SnapCenter 6.2.3* dans le link:https://library.netapp.com/ecm/ecm_download_file/ECMLP3359467["SnapCenter Notes de version"^] pour plus de détails sur la mise à niveau de vos hôtes.
+
+
+
+[[supported-upgrade-paths]]
+=== Chemins de mise à niveau pris en charge
 
 |===
 | Si vous utilisez la version du serveur SnapCenter... | Vous pouvez directement mettre à niveau SnapCenter Server vers... | Versions de plug-in prises en charge 
@@ -45,7 +62,7 @@ NOTE: Si vous mettez à niveau SnapCenter Server vers la version 6.2, mettez ég
 
 
 
-.3+| 6,1  a| 
+.4+| 6,1  a| 
 6,2
  a| 
 * 6,1
@@ -66,7 +83,14 @@ NOTE: Si vous mettez à niveau SnapCenter Server vers la version 6.2, mettez ég
 
 
 
-.2+| 6,2 | 6.2.1  a| 
+| 6.2.3  a| 
+* 6.2.2
+* 6.2.3
+
+
+
+
+.3+| 6,2 | 6.2.1  a| 
 * 6,2
 
 
@@ -74,6 +98,13 @@ NOTE: Si vous mettez à niveau SnapCenter Server vers la version 6.2, mettez ég
 
 | 6.2.2  a| 
 * 6,2
+
+
+
+
+| 6.2.3  a| 
+* 6.2.2
+* 6.2.3
 
 
 |===

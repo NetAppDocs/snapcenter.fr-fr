@@ -10,5 +10,9 @@ entries:
   url: "/upgrade/task_upgrade_snapcenter.html"
 - title: Mettez à niveau le serveur SnapCenter sur un hôte Linux
   url: "/upgrade/upgrade_snapcenter_server_linux.html"
+- title: Mettez à jour les hôtes vers la dernière version de SnapCenter
+  url: "/upgrade/learn-about-host-upgrades.html"
+- title: Mettre à niveau les plug-ins et les hôtes SnapCenter
+  url: "/upgrade/upgrade-hosts-plugins.html"
 - title: Mettez à niveau vos modules d'extension
   url: "/upgrade/task_upgrade_your_plug_in_packages.html"

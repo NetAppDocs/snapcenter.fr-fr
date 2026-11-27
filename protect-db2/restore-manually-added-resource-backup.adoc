@@ -18,8 +18,8 @@ Vous pouvez utiliser SnapCenter pour restaurer et récupérer des données à pa
 * Vous devez avoir annulé toute opération de sauvegarde en cours pour la ressource ou le groupe de ressources que vous souhaitez restaurer.
 * Pour les commandes de pré-restauration, post-restauration, montage et démontage, vous devez vérifier si les commandes existent dans la liste de commandes disponible sur l'hôte du plug-in depuis les chemins suivants :
 +
-** Emplacement par défaut sur l'hôte Windows : _C:\Program Files\NetApp\SnapCenter\SnapCenter Plug-in Creator\etc\allowed_commands.config_
-** Emplacement par défaut sur l'hôte Linux : _/opt/NetApp/SnapCenter/scc/etc/allowed_commands.config_
+** Emplacement par défaut sur l'hôte Windows : `C:\Program Files\NetApp\SnapCenter\Snapcenter Plug-in Creator\etc\allowed_commands.config`
+** Emplacement par défaut sur l'hôte Linux : `/opt/NetApp/snapcenter/scc/etc/allowed_commands.config`
 
 
 
@@ -28,9 +28,30 @@ Vous pouvez utiliser SnapCenter pour restaurer et récupérer des données à pa
 NOTE: Si les commandes n'existent pas dans la liste de commandes, l'opération échoue.
 
 .Description de la tâche
-* Pour ONTAP 9.12.1 et les versions antérieures, les clones créés à partir des snapshots de coffre-fort SnapLock dans le cadre de la restauration hériteront de l'heure d'expiration du coffre-fort SnapLock. L'administrateur du stockage doit nettoyer manuellement les clones après l'heure d'expiration du SnapLock.
+* Pour les ressources ajoutées manuellement, SnapCenter n'exécute aucune commande Db2 lors de la restauration. Il ne vérifie pas les connexions à la base de données et n'exécute pas  `ROLLFORWARD`.
+* La restauration de volume est utilisée uniquement pour les restaurations à partir de sauvegardes primaires. Sur les hôtes Linux et AIX, lorsque vous restaurez des ressources SAN à partir d’une sauvegarde secondaire (mise en miroir ou archivée), SnapCenter utilise une restauration SnapMirror des LUN.
+* Pour ONTAP 9.12.1 et les versions antérieures, les clones créés à partir d’instantanés Vault SnapLock dans le cadre d’une restauration héritent de la date d’expiration de Vault SnapLock. Une fois la date d’expiration SnapLock passée, l’administrateur du stockage doit nettoyer manuellement les clones.
 
 
+Le tableau suivant décrit comment SnapCenter effectue une restauration complète d'une ressource ajoutée manuellement à partir d'une sauvegarde principale, en fonction du type de stockage.
+
+|===
+| Stockage | Restauration des ressources terminée 
+
+
+ a| 
+NAS
+ a| 
+Restauration du volume (SnapRestore de volume), car SnapCenter ne connaît pas les fichiers du volume.
+
+
+
+ a| 
+SAN
+ a| 
+SFSR de LUN entières. Tout autre élément sur ces LUN est également restauré.
+
+|===
 [role="tabbed-block"]
 ====
 .UI SnapCenter
@@ -57,16 +78,13 @@ La page topologie de ressources s'affiche.
 +
 image::../media/restoring_resource.gif[restauration des ressources]
 
-. Dans la page Restore Scope, sélectionnez *Complete Resource*.
+. Sur la page Étendue de restauration, sélectionnez *Ressource complète* pour restaurer tous les volumes de données (NAS) ou LUN (SAN) configurés de la base de données Db2.
 +
-.. Si vous sélectionnez *Complete Resource*, tous les volumes de données configurés de la base de données IBM DB2 sont restaurés.
-+
-Si la ressource contient des volumes ou des qtrees, les snapshots pris après le Snapshot sélectionné pour la restauration sur ces volumes ou ces qtrees sont supprimés et ne peuvent pas être restaurés. De même, si une autre ressource est hébergée sur les mêmes volumes ou qtrees, cette ressource est également supprimée.
+Si la ressource contient des volumes ou des qtrees, les instantanés postérieurs à celui sélectionné pour la restauration sur ces volumes ou qtrees sont supprimés et irrécupérables. De même, toute autre ressource hébergée sur les mêmes volumes ou qtrees est également supprimée.
 
+. Sélectionnez les volumes, les qtrees ou les LUNs que vous souhaitez restaurer.
 +
 Vous pouvez sélectionner plusieurs LUN.
-
-
 
 +
 
@@ -81,9 +99,6 @@ Vous devez également indiquer les adresses e-mail de l'expéditeur et du destin
 . Vérifiez le résumé, puis cliquez sur *Terminer*.
 . Surveillez la progression de l'opération en cliquant sur *moniteur* > *travaux*.
 
-
-.Une fois que vous avez terminé
-La récupération n'est possible que si l'état de récupération aval est à l'état "DB en attente". Cet état s'applique aux bases de données DB2 pour lesquelles la journalisation des archives est activée.
 
 --
 .Applets de commande PowerShell
@@ -178,3 +193,5 @@ Les informations relatives aux paramètres pouvant être utilisés avec la cmdle
 
 --
 ====
+.Une fois que vous avez terminé
+SnapCenter n'initialise pas la base de données restaurée et n'exécute pas de roll forward pour les ressources ajoutées manuellement.

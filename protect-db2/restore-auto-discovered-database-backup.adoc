@@ -14,12 +14,14 @@ summary: 'Vous pouvez utiliser SnapCenter pour restaurer et récupérer des donn
 Vous pouvez utiliser SnapCenter pour restaurer et récupérer des données à partir d'une ou plusieurs sauvegardes.
 
 .Avant de commencer
+* Aucune application ne doit être connectée à la base de données. SnapCenter vérifie les connexions et interrompt l’opération de restauration s’il en existe.
 * Vous devez avoir sauvegardé la ressource ou les groupes de ressources.
 * Vous devez avoir annulé toute opération de sauvegarde en cours pour la ressource ou le groupe de ressources que vous souhaitez restaurer.
+* Aucune application ne doit être connectée à la base de données. SnapCenter vérifie les connexions et interrompt la restauration s'il en existe.
 * Pour les commandes de pré-restauration, post-restauration, montage et démontage, vous devez vérifier si les commandes existent dans la liste de commandes disponible sur l'hôte du plug-in depuis les chemins suivants :
 +
-** Emplacement par défaut sur l'hôte Windows : _C:\Program Files\NetApp\SnapCenter\SnapCenter Plug-in Creator\etc\allowed_commands.config_
-** Emplacement par défaut sur l'hôte Linux : _/opt/NetApp/SnapCenter/scc/etc/allowed_commands.config_
+** Emplacement par défaut sur l'hôte Windows : `C:\Program Files\NetApp\SnapCenter\Snapcenter Plug-in Creator\etc\allowed_commands.config`
+** Emplacement par défaut sur l'hôte Linux : `/opt/NetApp/snapcenter/scc/etc/allowed_commands.config`
 
 
 
@@ -28,13 +30,35 @@ Vous pouvez utiliser SnapCenter pour restaurer et récupérer des données à pa
 NOTE: Si les commandes n'existent pas dans la liste de commandes, l'opération échoue.
 
 .Description de la tâche
-* Pour les ressources découvertes automatiquement, la restauration est prise en charge par SFSR.
-* La récupération automatique n'est pas prise en charge.
-* Pour ONTAP 9.12.1 et les versions antérieures, les clones créés à partir des snapshots du coffre-fort SnapLock dans le cadre de la restauration hériteront de l'heure d'expiration du coffre-fort SnapLock. L'administrateur du stockage doit nettoyer manuellement les clones après l'heure d'expiration du SnapLock.
+* Lorsque vous sélectionnez Ressource complète, SnapCenter restaure la base de données à l'aide de Single File SnapRestore (SFSR). Il ne rétablit pas le volume, et le rétablissement du volume n'est pas proposé pour les ressources Db2 détectées automatiquement. Le tableau décrit les éléments restaurés pour chaque type de stockage.
+* Les fichiers de données sont les fichiers situés dans les chemins de stockage de base de données, les conteneurs d’espace de table, le répertoire local de la base de données et le chemin d’accès à la base de données. Le chemin d’accès au journal actif, le répertoire local de l’instance et les chemins d’accès aux journaux d’archivage sont exclus.
+* SnapCenter n'exécute pas la commande Db2 `ROLLFORWARD` après une restauration, et la récupération automatique n'est pas prise en charge. Pour les bases de données avec journalisation d'archivage, exécutez `ROLLFORWARD` manuellement une fois la restauration terminée.
+* Lorsque vous effectuez une restauration à partir d’une sauvegarde secondaire (mise en miroir ou mise en coffre), SnapCenter utilise une restauration SnapMirror des mêmes fichiers (NAS) ou LUN (SAN).
 
+
+Le tableau suivant décrit comment SnapCenter effectue une restauration complète des ressources d'une ressource découverte automatiquement, en fonction du type de stockage.
+
+|===
+| Stockage | Restauration des ressources terminée 
+
+
+ a| 
+NAS
+ a| 
+SFSR des seuls fichiers de données Db2 enregistrés. La restauration de volume n'est pas utilisée. Les journaux Db2 en ligne (actifs) et les journaux archivés ne sont pas restaurés, de sorte que les transactions écrites après la sauvegarde restent disponibles pour un rollforward.
+
+
+
+ a| 
+SAN
+ a| 
+SFSR de LUN entières : chaque LUN derrière un système de fichiers qui contient des fichiers de données. Tout autre élément sur ces LUN est également restauré, y compris les fichiers journaux qui partagent une LUN avec des données. Un système de fichiers qui contient uniquement des fichiers journaux ou d’archive n’est pas restauré.
+
+|===
+Pour ONTAP 9.12.1 et les versions antérieures, les clones créés à partir d’instantanés Vault SnapLock dans le cadre d’une restauration héritent de la date d’expiration de Vault SnapLock. Une fois la date d’expiration SnapLock passée, l’administrateur du stockage doit nettoyer manuellement les clones.
 
 .Étapes
-. Dans le volet de navigation de gauche, cliquez sur *Ressources*, puis sélectionnez le plug-in approprié dans la liste.
+. Dans le volet de navigation de gauche, sélectionnez *Ressources*, puis sélectionnez le plug-in approprié dans la liste.
 . Dans la page Ressources, filtrez les ressources de la liste déroulante *View* en fonction du type de ressource.
 +
 Les ressources sont affichées avec le type, l'hôte, les groupes de ressources et les stratégies associés et l'état.
@@ -44,7 +68,7 @@ Les ressources sont affichées avec le type, l'hôte, les groupes de ressources 
 NOTE: Bien qu'une sauvegarde soit possible pour un groupe de ressources, lors de la restauration, vous devez sélectionner les ressources individuelles que vous souhaitez restaurer.
 
 +
-Si la ressource n'est pas protégée, « non protégée » s'affiche dans la colonne État global. Cela peut signifier que la ressource n'est pas protégée ou que la ressource a été sauvegardée par un autre utilisateur.
+Si la ressource n'est pas protégée, `Not protected` s'affiche dans la colonne « État général ». Cela peut signifier soit que la ressource n'est pas protégée, soit qu'elle a été sauvegardée par un autre utilisateur.
 
 . Sélectionnez la ressource ou sélectionnez un groupe de ressources, puis sélectionnez une ressource dans ce groupe.
 +
@@ -55,22 +79,18 @@ La page topologie de ressources s'affiche.
 +
 image::../media/restoring_resource.gif[restauration des ressources]
 
-. Dans la page Restore Scope, sélectionnez *Complete Resource* pour restaurer les volumes de données configurés de la base de données IBM DB2.
-. Dans la page pré-opérations, entrez les commandes de pré-restauration et de démontage à exécuter avant d'effectuer une tâche de restauration.
-+
-Les commandes de démontage ne sont pas requises pour les ressources découvertes automatiquement.
-
-. Dans la page Post OPS, entrez les commandes de montage et de post-restauration à exécuter après l'exécution d'une tâche de restauration.
-+
-Les commandes de montage ne sont pas requises pour les ressources découvertes automatiquement.
-
+. Sur la page Restore Scope, sélectionnez *Complete Resource* pour restaurer les fichiers de données enregistrés (NAS) ou les LUN (SAN) de la base de données Db2.
+. Sur la page « Opérations préalables », saisissez les commandes de pré-restauration à exécuter avant la tâche de restauration. Le champ de commande de démontage n'est pas affiché pour les ressources détectées automatiquement. Cette étape est facultative.
+. Sur la page Post ops, saisissez les commandes post-restauration à exécuter après le travail de restauration. Le champ de commande de montage n'est pas affiché pour les ressources détectées automatiquement. Cette étape est facultative.
 . Dans la page notification, dans la liste déroulante Préférences de *E-mail*, sélectionnez les scénarios dans lesquels vous souhaitez envoyer les e-mails.
 +
 Vous devez également indiquer les adresses e-mail de l'expéditeur et du destinataire ainsi que l'objet de l'e-mail. SMTP doit également être configuré sur la page *Paramètres* > *Paramètres globaux*.
 
-. Vérifiez le résumé, puis cliquez sur *Terminer*.
-. Surveillez la progression de l'opération en cliquant sur *moniteur* > *travaux*.
+. Passez en revue le résumé, puis sélectionnez *Terminer*.
+. Surveillez la progression de l'opération en sélectionnant *Monitor* > *Jobs*.
 
 
 .Une fois que vous avez terminé
-La récupération n'est possible que si l'état de récupération aval est à l'état "DB en attente". Cet état s'applique aux bases de données DB2 pour lesquelles la journalisation des archives est activée.
+* *Journalisation d'archivage* SnapCenter initialise la base de données comme `MIRROR` et elle reste à l'état `DB pending`. SnapCenter vérifie l'état de rollforward après l'initialisation. Si l'état n'est ni `DB pending` ni `not pending`, le travail de restauration échoue. Exécutez `ROLLFORWARD DATABASE <name> TO END OF LOGS AND STOP` ou jusqu'à un point précis dans le temps, manuellement. Sur NAS, les journaux ne sont pas écrasés, vous pouvez donc effectuer un rollforward jusqu'à la fin des journaux.
+* *Journalisation circulaire* SnapCenter initialise la base de données comme `SNAPSHOT` et aucune opération de roll forward n'est nécessaire.
+

@@ -3000,26 +3000,15 @@
   <block id="999e40363ae36d8696166b52a3c23152" category="paragraph">Le workflow suivant montre l'ordre dans lequel vous devez effectuer les opérations de clonage :</block>
   <block id="70124670f70878681ab7bb78e2860796" category="image-alt">Cloner le diagramme de workflow</block>
   <block id="3eee6ccd820abf187846b44912303266" category="inline-link-macro">Clonage à partir d'une sauvegarde de base de données SQL Server</block>
-  <block id="2fd9111fd14738ba180065d2a1781ed9" category="summary">Avant de restaurer une base de données SQL Server à partir d'un plug-in SnapCenter pour sauvegarde Microsoft SQL Server, vous devez vous assurer que plusieurs conditions sont respectées.</block>
   <block id="818095849ac39056a1077a0f3a155684" category="doc">Conditions requises pour restaurer une base de données</block>
   <block id="20b078430559b42b4240a3017f788a65" category="list-text">L'instance SQL Server cible doit être en ligne et en cours d'exécution avant de pouvoir restaurer une base de données.</block>
   <block id="b094182973618384d34ac408ccdbc260" category="paragraph">Cela s'applique aux opérations de restauration de la base de données utilisateur et aux opérations de restauration de la base de données système.</block>
   <block id="5afa882e6a333b1496afa5fc5891607c" category="list-text">Les opérations SnapCenter planifiées pour l'exécution des données SQL Server que vous restaurez doivent être désactivées, y compris les tâches planifiées sur les serveurs de gestion à distance ou de vérification à distance.</block>
   <block id="b4f1a9d0380d9a08988b6963b049898a" category="list-text">Si les bases de données système ne fonctionnent pas, vous devez d'abord reconstruire les bases de données système à l'aide d'un utilitaire SQL Server.</block>
   <block id="4ce23d0c0ae4ca620e8cbe0ec1fb9ae9" category="list-text">Si vous installez le plug-in, assurez-vous que vous accordez des autorisations pour d'autres rôles afin de restaurer les sauvegardes du groupe de disponibilité (AG).</block>
-  <block id="9de6eb051d7d5901e06a3ea818c92b79" category="paragraph">La restauration de AG échoue lorsque l'une des conditions suivantes est remplie :</block>
-  <block id="2a119758ae086d8d32eaa4646e0ef9da" category="list-text">Si le plug-in est installé par un utilisateur RBAC et qu'un administrateur tente de restaurer une sauvegarde AG</block>
-  <block id="7a86c31942118e0dffd4bc26f32d17d3" category="list-text">Si le plug-in est installé par un administrateur et qu'un utilisateur RBAC tente de restaurer une sauvegarde AG</block>
   <block id="b9bcad05f774685d204d175d4a71a9a0" category="list-text">Si vous restaurez des sauvegardes de répertoire de journaux personnalisés sur un autre hôte, le serveur SnapCenter et l'hôte du plug-in doivent avoir la même version de SnapCenter installée.</block>
-  <block id="f2ed827e29c57bcbd9e8bc612f8307f2" category="list-text">Vous devez avoir installé le correctif Microsoft KB2887595. Le site de support Microsoft contient des informations supplémentaires sur KB2887595.</block>
-  <block id="834a032ae363b3b656aaeecb6f1b7c3e" category="inline-link">Article 2887595 du support Microsoft : ensemble de mises à jour Windows RT 8.1, Windows 8.1 et Windows Server 2012 R2 : novembre 2013</block>
-  <block id="145ee2da76e280f3ab74f8e48a4f6229" category="paragraph"><block ref="145ee2da76e280f3ab74f8e48a4f6229" category="inline-link-rx"></block></block>
-  <block id="3a398ade5cc2db068632e3780c5f9812" category="list-text">Vous devez avoir sauvegardé les groupes de ressources ou la base de données.</block>
   <block id="14310a3e36aca9ee4f8ae01ecce176f6" category="paragraph">Pour plus d'informations sur la manière dont les administrateurs attribuent des ressources aux utilisateurs, consultez les informations d'installation de SnapCenter.</block>
   <block id="9ab48724fd891b73fc67de8664319345" category="list-text">Toutes les tâches de sauvegarde et de clonage doivent être arrêtées avant de restaurer la base de données.</block>
-  <block id="10344402be0db5fed4bdb763360d91a4" category="list-text">L'opération de restauration peut expirer si la taille de la base de données se trouve en téraoctets (To).</block>
-  <block id="b4681b9eaef5652378ef9426e99a8f63" category="paragraph">Vous devez augmenter la valeur du paramètre RESTTimeout du serveur SnapCenter à 20000000 ms en exécutant la commande suivante : set-SmConfigSettings -Agent -configSettings @{« RESTTimeout » = « 20000000 »}. En fonction de la taille de la base de données, la valeur de temporisation peut être modifiée et la valeur maximale que vous pouvez définir est de 86400000 ms.</block>
-  <block id="67758aec18021f6235b6a5ed9330f493" category="paragraph">Si vous souhaitez restaurer pendant que les bases de données sont en ligne, l'option de restauration en ligne doit être activée dans la page Restaurer.</block>
   <block id="674953c87c49e4db065662bf6aeeaf35" category="summary">Vous pouvez utiliser SnapCenter pour effectuer différents types d'opérations de restauration sur les ressources SQL Server.</block>
   <block id="9aee52333803867b36faef87e9cf417d" category="doc">Types d'opérations de restauration</block>
   <block id="b95e0154246c59e6884d1a8fce7b003b" category="list-text">Restaurez vos données en moins d'une minute</block>
@@ -10021,7 +10010,6 @@ Par exemple, la conservation est définie sur 7 pour un groupe de ressources ave
   <block id="5cc2c9cf723f9c030ee0935b1337ded5" category="list-text"><block ref="5cc2c9cf723f9c030ee0935b1337ded5" category="inline-link-macro-rx"></block></block>
   <block id="a1d8dea10cdab017f6a1c2d770f6be65" category="list-text">SUSE Linux Enterprise Server (SLES) 15 SP7</block>
   <block id="c91e8c6763a921eb764580dc26d685d1" category="admonition">Si le serveur SnapCenter se trouve sur le même disque où le référentiel SnapCenter est installé, il est recommandé de disposer de 15 Go.</block>
-  <block id="5547b25f8a3b9fbac53f2af4ca70e69a" category="list-text">ASP.NET Core Runtime 10.0.10 Hosting Bundle (ou version ultérieure)</block>
   <block id="f215a2665aa7af927ef956b65cff8d31" category="list-text">PowerShell 7.6.4 (ou version ultérieure)</block>
   <block id="b2ee912b91d69b435159c7c3f6df7f5f" category="cell">Nombre maximum</block>
   <block id="c5381dc540506dbb210e2d300554e4cd" category="cell">Pare-feu</block>
@@ -10272,4 +10260,28 @@ Par exemple, la conservation est définie sur 7 pour un groupe de ressources ave
   <block id="c9fd4d77bd3a24e6cb696e04175300d4" category="list-text">Pour une mise à niveau d'un plug-in, utilisez la version de Java prise en charge par la version cible de SnapCenter. Pour une mise à niveau du composant uniquement, utilisez la version de Java prise en charge par la version installée. SnapCenter 6.2.1 et les versions ultérieures requièrent Java 17 ; SnapCenter 6.2 et les versions antérieures requièrent Java 11.</block>
   <block id="6e4038762f1e57c2f59337c54c7ec629" category="list-text">Utilisez le chemin d'installation de votre site s'il diffère de<block ref="ad6569b575c0a3830082f4336038186a" prefix=" " category="inline-code"></block>.</block>
   <block id="cdb508c5003a271ccfca09ba1d27ea95" category="sidebar">Mettez à jour les hôtes vers la dernière version de SnapCenter</block>
+  <block id="d5fda164bdd74f6422bd307aaf09a590" category="list-text">ASP.NET Core Runtime</block>
+  <block id="3d265b4e1eeef0ddf17881fa003b18cc" category="list-text">PowerShell</block>
+  <block id="5524407a6ed42e7fca75c6e044296db3" category="inline-xref">Versions prises en charge pour ASP.NET Core et PowerShell</block>
+  <block id="bd0e61db8a1759e4c4910bcbb6c3ffd1" category="paragraph">Consultez <block ref="1b82811832923331cfe8cfc07ffcd8bc" category="inline-xref-macro-rx"></block> pour plus de détails.</block>
+  <block id="b4244340f0935c1a99a9f6b1a5c587ed" category="cell">*Composant*</block>
+  <block id="fe27ea408a693211669696fca042a3c4" category="cell">*SnapCenter 6.2.3*</block>
+  <block id="d4f14f25a2c405a81b3456479f56a005" category="cell">*SnapCenter 6.2.2*</block>
+  <block id="7c531cd30451c6a958af5eebbfc25666" category="cell">*SnapCenter 6.2.1P1*</block>
+  <block id="8f3fec66ca081b2ca50f05e504f75772" category="cell">*SnapCenter 6.2*</block>
+  <block id="254f1f9e8a29d779f07d61bdbb3f1341" category="paragraph">ASP.NET Core</block>
+  <block id="4efc205dcb1de138f79fe6ab7c871314" category="paragraph">10.0.10 Hosting Bundle ou version ultérieure (10.x uniquement)</block>
+  <block id="1129628f3d9fc6836905b15527beb2ef" category="paragraph">10.0.7 Hosting Bundle ou version ultérieure</block>
+  <block id="0955e9855c762fff21d3256c990b6a1f" category="paragraph">Hosting Bundle 8.0.24 ou version ultérieure, inférieure à 9.0</block>
+  <block id="0f788687d96cef816fc62579513c0a5e" category="paragraph">8.0.12 Hosting Bundle ou version ultérieure, inférieure à 9.0</block>
+  <block id="cb4ba9828d3cc4d267f22d0340508ab6" category="summary">Examinez les exigences relatives à la restauration d'une base de données SQL Server à partir d'une sauvegarde du plug-in SnapCenter pour Microsoft SQL Server, notamment l'état de SQL Server, les tâches planifiées et les délais d'expiration.</block>
+  <block id="b59eb117a356ac95271af0a54c89eeed" category="paragraph">Pour restaurer avec succès une base de données SQL Server à partir d’une sauvegarde du plug-in SnapCenter pour Microsoft SQL Server, préparez l’instance SQL Server cible, désactivez les opérations conflictuelles et vérifiez les autorisations ainsi que l’accès au stockage.</block>
+  <block id="f399917df2e2cb48816c70152d626377" category="paragraph">La restauration d'une sauvegarde AG échoue lorsque l'une des conditions suivantes est remplie :</block>
+  <block id="c0880dc62be7d831c6de872758ff75db" category="list-text">Si un utilisateur RBAC installe le plug-in et qu'un administrateur tente de restaurer une sauvegarde AG</block>
+  <block id="7aff1b5ff43c1a7e9676619b1fb8ea75" category="list-text">Si un administrateur installe le plug-in et qu’un utilisateur RBAC tente de restaurer une sauvegarde AG</block>
+  <block id="fa6c18691f3f627c3d40faf532d92dc8" category="list-text">Vous devez avoir installé le correctif Microsoft KB2887595.</block>
+  <block id="3880471fde49c20355634ff5c0e60a11" category="list-text">Vous devez avoir sauvegardé les groupes de ressources ou les bases de données.</block>
+  <block id="730c164da42e1071da059ab05bd787a9" category="list-text">L'opération de restauration peut expirer si la taille de la base de données est en téraoctets (To).</block>
+  <block id="0d65e25d370b2623a9a608d32a4aef1d" category="paragraph">Vous devez augmenter la valeur du paramètre RESTTimeout de SnapCenter Server à 20000000 ms en exécutant la commande suivante : Set-SmConfigSettings -Agent -configSettings @{"RESTTimeout" = "20000000"}. Vous pouvez modifier la valeur du délai d’attente en fonction de la taille de la base de données, jusqu’à un maximum de 86400000 ms.</block>
+  <block id="aa16059b6a0b035bda7d538530c0d923" category="paragraph">Pour effectuer une restauration pendant que les bases de données sont en ligne, activez l'option de restauration en ligne sur la page Restauration.</block>
 </blocks>

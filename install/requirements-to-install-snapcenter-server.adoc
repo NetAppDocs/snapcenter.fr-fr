@@ -117,11 +117,12 @@ Sans objet
  a| 
 Packs logiciels requis
  a| 
-* ASP.NET Core Runtime 10.0.10 Hosting Bundle (ou version ultérieure)
-* PowerShell 7.6.4 (ou version ultérieure)
+* ASP.NET Core Runtime
+* PowerShell
++
+Consultez <<supported-versions,Versions prises en charge pour ASP.NET Core et PowerShell>> pour plus de détails.
 
 
-Consultez la link:https://library.netapp.com/ecm/ecm_download_file/ECMLP3359467["Notes de version de SnapCenter Software"^] pour connaître les dernières versions qualifiées d'ASP.NET Core et de PowerShell pour votre version spécifique de SnapCenter.
 
 Pour obtenir des informations de dépannage spécifiques à .NET, reportez-vous à la section https://kb.netapp.com/Advice_and_Troubleshooting/Data_Protection_and_Security/SnapCenter/SnapCenter_upgrade_or_install_fails_with_%22This_KB_is_not_related_to_the_OS%22["Échec de la mise à niveau ou de l'installation de SnapCenter pour les systèmes hérités qui ne disposent pas d'une connexion Internet"^].
  a| 
@@ -136,6 +137,32 @@ PAM (Pluggable Authentication modules) est un outil de sécurité système qui p
 
 
 |===
+
+
+[[supported-versions-for-asp-net-core-and-powershell]]
+[[supported-versions]]
+== Versions prises en charge pour ASP.NET Core et PowerShell
+
+|===
+
+
+| *Composant* | *SnapCenter 6.2.3* | *SnapCenter 6.2.2* | *SnapCenter 6.2.1P1* | *SnapCenter 6.2* 
+
+
+ a| 
+ASP.NET Core
+ a| 
+10.0.10 Hosting Bundle ou version ultérieure (10.x uniquement)
+ a| 
+10.0.7 Hosting Bundle ou version ultérieure
+ a| 
+Hosting Bundle 8.0.24 ou version ultérieure, inférieure à 9.0
+ a| 
+8.0.12 Hosting Bundle ou version ultérieure, inférieure à 9.0
+
+|===
+Consultez la link:https://library.netapp.com/ecm/ecm_download_file/ECMLP3359467["Notes de version de SnapCenter Software"^] pour connaître les dernières versions qualifiées d'ASP.NET Core et de PowerShell pour votre version spécifique de SnapCenter.
+
 
 NOTE: Le noyau ASP.NET nécessite IIS_IUSRS pour accéder au système de fichiers temporaires dans le serveur SnapCenter sous Windows.
 

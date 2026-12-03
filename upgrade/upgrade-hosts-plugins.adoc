@@ -7,7 +7,7 @@ summary: 'Mettez à niveau les modules d"extension SnapCenter à partir de SnapC
 = Mettre à niveau les plug-ins et les hôtes SnapCenter
 :allow-uri-read: 
 :icons: font
-:imagesdir: ./media/
+:imagesdir: ../media/
 
 
 [role="lead"]
